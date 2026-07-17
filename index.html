@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Royal Treats - Interactive Menu</title>
+    <style>
+        /* General Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fffaf5;
+            color: #4a3b32;
+            line-height: 1.6;
+        }
+
+        /* Header Style */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ffb03b;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            background-color: #fff0db;
+            border-left: 5px solid #ff9f1c;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .promo-banner h2 {
+            color: #d9534f;
+            margin-bottom: 10px;
+        }
+
+        /* Tabs / Buttons Style */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            background-color: #ffffff;
+            border: 2px solid #ff9f1c;
+            color: #ff9f1c;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: #ff9f1c;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Kids Special Button Unique Styling */
+        .tab-btn.kids-btn {
+            border-color: #ff477e;
+            color: #ff477e;
+            background-color: #fff0f5;
+        }
+
+        .tab-btn.kids-btn:hover, .tab-btn.kids-btn.active {
+            background-color: #ff477e;
+            color: white;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        /* Menu Content Area */
+        .menu-section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .menu-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-section h3 {
+            font-size: 1.8rem;
+            color: #ff9f1c;
+            border-bottom: 2px solid #fff0db;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .menu-section.kids-section h3 {
+            color: #ff477e;
+            border-bottom-color: #fff0f5;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-item {
+            border: 1px solid #f7ece1;
+            padding: 20px;
+            border-radius: 8px;
+            position: relative;
+            background-color: #fffdfb;
+        }
+
+        .menu-item.kids-item {
+            border-color: #ffccd5;
+            background-color: #fff9fa;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2b2d42;
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: #e63946;
+        }
+
+        .item-desc {
+            font-size: 0.95rem;
+            color: #6c757d;
+        }
+
+        .kids-badge {
+            background-color: #ff477e;
+            color: white;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #2b2d42;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Hotel Royal Treats</h1>
+        <p>Delicious Food, Unforgettable Memories!</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Kids Offer Promotion Banner -->
+        <div class="promo-banner">
+            <h2>✨ Children's Special Celebration! ✨</h2>
+            <p>Creative, fun, and delicious dishes crafted specially to delight your little ones! Click the <b>Children's Special</b> button below to explore.</p>
+        </div>
+
+        <!-- Category Buttons -->
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="openMenu('breakfast', this)">🌅 Morning Tiffin</button>
+            <button class="tab-btn" onclick="openMenu('lunch', this)">🍛 Lunch Special</button>
+            <button class="tab-btn" onclick="openMenu('dinner', this)">🌙 Dinner Treats</button>
+            <button class="tab-btn kids-btn" onclick="openMenu('kids', this)">🎨 Children's Special</button>
+        </div>
+
+        <!-- Breakfast Section -->
+        <div id="breakfast" class="menu-section active">
+            <h3>Morning Tiffin</h3>
+            <div class="grid">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title">Ghee Podi Idli</span>
+                        <span class="item-price">₹80</span>
+                    </div>
+                    <p class="item-desc">Soft, piping hot idlis generously drizzled with pure aromatic ghee and our signature spicy podi blend.</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title">Crispy Ghee Roast Dosa</span>
+                        <span class="item-price">₹110</span>
+                    </div>
+                    <p class="item-desc">Golden, paper-thin crispy dosa served alongside three varieties of traditional chutneys and sambar.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lunch Section -->
+        <div id="lunch" class="menu-section">
+            <h3>Lunch Special</h3>
+            <div class="grid">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title">Royal Seeraga Samba Biryani</span>
+                        <span class="item-price">₹220</span>
+                    </div>
+                    <p class="item-desc">Fragrant Seeraga Samba rice slow-cooked with a heritage secret spice blend and tender meat.</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title">Traditional South Indian Meals</span>
+                        <span class="item-price">₹150</span>
+                    </div>
+                    <p class="item-desc">A wholesome, authentic platter featuring variety sides, sambar, rasam, crisps, and sweet payasam.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dinner Section -->
+        <div id="dinner" class="menu-section">
+            <h3>Dinner Treats</h3>
+            <div class="grid">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title">Special Kothu Parotta</span>
+                        <span class="item-price">₹140</span>
+                    </div>
+                    <p class="item-desc">Shredded flaky flatbread scrambled on the griddle with eggs, robust spices, and flavorful salna gravy.</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title">Kal Dosa & Spicy Vadacurry</span>
+                        <span class="item-price">₹100</span>
+                    </div>
+                    <p class="item-desc">Two spongy, soft country-style dosas paired perfectly with Chennai's iconic flavorful vadacurry.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Children's Special Section -->
+        <div id="kids" class="menu-section kids-section">
+            <h3>🎨 Kids' Wonderland (Children's Special)</h3>
+            <div class="grid">
+                <div class="menu-item kids-item">
+                    <span class="kids-badge">Most Popular</span>
+                    <div class="item-header">
+                        <span class="item-title">🧸 Teddy Bear Dosa</span>
+                        <span class="item-price">₹90</span>
+                    </div>
+                    <p class="item-desc">An adorable teddy bear-shaped crispy dosa decorated playfully with fresh cherries and gooey cheese smiles.</p>
+                </div>
+                <div class="menu-item kids-item">
+                    <span class="kids-badge">New</span>
+                    <div class="item-header">
+                        <span class="item-title">🚗 Magic Cartoon Noodles</span>
+                        <span class="item-price">₹120</span>
+                    </div>
+                    <p class="item-desc">Mildly seasoned, kid-friendly colorful noodles tossed with fresh veggies and topped with crispy potato smileys.</p>
+                </div>
+                <div class="menu-item kids-item">
+                    <span class="kids-badge">Sweet Hit</span>
+                    <div class="item-header">
+                        <span class="item-title">🌈 Rainbow Mini Idli Skewers</span>
+                        <span class="item-price">₹80</span>
+                    </div>
+                    <p class="item-desc">Bite-sized button idlis naturally colored with healthy carrot and beet extracts, served fun-style on a stick with sweet jam.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Hotel Royal Treats. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function openMenu(menuId, btnElement) {
+            // Hide all menu sections
+            var sections = document.getElementsByClassName('menu-section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+
+            // Remove active class from all buttons
+            var buttons = document.getElementsByClassName('tab-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+
+            // Show current section and add active class to button
+            document.getElementById(menuId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>
